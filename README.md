@@ -1,30 +1,27 @@
-# AIOps 学习与研发项目
+# AIOps 智能分析引擎
 
-目标：以业务流程驱动方式，从零开始实现最小智能运维闭环，再逐步接入真实数据、建设服务并优化算法。当前版本 v0.1.2：保留固定和动态基线 Z-Score，新增指标→异常事件→告警的模拟流程。
+目标：复用现有指标与日志采集平台，研发独立、可集成的异常检测、趋势预测和根因分析引擎。以六阶段36课为主线，结合项目教材，先掌握运行机制和业务流程，再优化算法。
 
-Python 3.10 或更新版本，目前仅使用标准库。首次克隆：
+Python 3.10+，当前仅使用标准库。版本 v0.1.3（文档版本）。
 
+首次克隆：
 ```bash
 git clone https://github.com/tanxy1105/aiops.git
 cd aiops
 ```
-
-已克隆项目运行 git pull 更新。当前流程课程（从项目根目录运行）：
-
+已克隆使用 git pull。从项目根目录运行当前课程：
 ```bash
-python -m stage01_basics.flow01_dataflow.main
-python -m stage01_basics.flow01_dataflow.main --alert-min 50
-python -m unittest discover -s tests -p test_flow01_dataflow.py -v
+python -m stage01_basics.engine01_runtime.main
+python -m unittest discover -s tests -p test_engine01_runtime.py -v
 python -m unittest discover -s tests -v
 ```
-
-原算法实验（保留）：
-
+原实验保留：
 ```bash
 python stage01_basics/day01_zscore/main.py
 python stage01_basics/day01_zscore/main.py --threshold 1
 python -m stage01_basics.day02_rolling_zscore.main
 python -m stage01_basics.day02_rolling_zscore.main --window 10
+python -m stage01_basics.flow01_dataflow.main
+python -m stage01_basics.flow01_dataflow.main --alert-min 50
 ```
-
-详见 LEARNING_PLAN.md、LEARNING_PROGRESS.md、AGENTS.md 和各课 README。GitHub 为正式源码来源；开发前读取最新源码。代码完成不等于学习完成。当前模拟流程不发送真实通知，不执行真实运维操作。
+学习路线、进度、教材索引及开发规范见 LEARNING_PLAN.md、LEARNING_PROGRESS.md、docs/LEARNING_RESOURCES.md 和 AGENTS.md。当前执行器为离线模拟单次运行，不是常驻调度器，不接入真实数据源、不发送真实通知。GitHub为正式源码来源。
