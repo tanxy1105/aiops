@@ -1,6 +1,6 @@
 # 学习进度
 
-版本：v0.1.4（文档版本）
+版本：v0.1.5（文档版本）
 最近反馈：2026-12-01
 当前：六阶段36课教材结合路线，阶段1课程03分析任务与任务调度。
 
@@ -36,3 +36,8 @@
 教材：《智能运维实践》2.3 场景实现及2.4 能力域（印刷页14–15，PDF28–29）；调度器、任务执行记录及错过周期策略为工程补充。
 
 学习检查（均待反馈）：理解任务配置、调度器和执行器的职责；运行周期调度实验；调整周期并观察任务执行记录；执行专项测试并完成复习题。0/4，等待实际反馈。下一课04算法接口与模型生命周期。
+
+课程03已实现并提交：stage01_basics/engine03_scheduler/main.py、同目录README、tests/test_engine03_scheduler.py。沙箱实际运行默认及跳时钟示例，专项8/8通过；三个依赖文件和新增源码、测试的Git blob哈希均与远程一致。未重新执行原35项测试，GitHub Actions结果未核实。
+
+实践：git pull；python -m stage01_basics.engine03_scheduler.main；同命令加 --interval 30；加 --seconds 190 --tick 190；python -m unittest discover -s tests -p test_engine03_scheduler.py -v。观察执行周期、missed和执行状态与分析状态区别。默认8条执行记录，fast 4次、slow 2次、missing 2次。虚拟时钟复用静态数据，不代表真实实时检测。
+复习：每60秒执行的任务在0秒执行后，直到190秒才恢复调度，本例会执行几次、跳过几个周期？
