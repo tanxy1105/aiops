@@ -25,6 +25,14 @@ python -m http.server 8000 --bind 127.0.0.1 --directory frontend/prototype
 
 ## Python 学习实验
 
+当前课程04：[算法注册、模型与基线接口](stage01_basics/engine04_registry/README.md)（实验已实现，学习待反馈）。
+
+```bash
+python -m stage01_basics.engine04_registry.main
+python -m stage01_basics.engine04_registry.main --case missing-model
+python -m unittest discover -s tests -p test_engine04_registry.py -v
+```
+
 从项目根目录运行已有课程实验：
 ```bash
 python -m stage01_basics.engine03_scheduler.main
